@@ -1,0 +1,29 @@
+# Data and run outputs (results/ is committed)
+data/
+runs/
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# API sessions
+*.sqlite
+*.db
+
+# Web
+web/node_modules/
+web/.next/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
