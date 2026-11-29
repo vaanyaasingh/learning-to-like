@@ -14,10 +14,11 @@ Tick boxes as work lands; move the "Current phase" line in `CLAUDE.md` only afte
 
 ## Phase 1: data
 
-- [ ] `taste/data/designpref.py`: adapter to the schema in PRD §6 (write against a sample of the real release; until access arrives, against the synthetic data)
-- [ ] `splits.py`: designer-level 5-fold with validation designers
-- [ ] `episodes.py`: support/query sampling for any k
-- [ ] Tests: no designer appears in two splits of a fold; A/B flip keeps labels consistent; strength maps to weights
+- [x] `taste/data/designpref.py`: adapter to the schema in PRD §6 (write against a sample of the real release; until access arrives, against the synthetic data)
+- [x] `schema.py`: column definitions, `validate()`, strength → weight (split out of the adapter so the own-study importer can reuse it)
+- [x] `splits.py`: designer-level 5-fold with validation designers
+- [x] `episodes.py`: support/query sampling for any k
+- [x] Tests: no designer appears in two splits of a fold; A/B flip keeps labels consistent; strength maps to weights
 
 **Done when:** `python -m taste.data.summary` prints designers, pairs, strength histogram and rationale coverage.
 

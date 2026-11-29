@@ -1,6 +1,6 @@
 # Data and run outputs (results/ is committed)
-data/
-runs/
+/data/
+/runs/
 
 # Secrets
 .env
