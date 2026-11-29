@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taste"
+version = "0.1.0"
+description = "Learning to Like: a few-shot, meta-learned reward model for one designer's UI taste."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Vaanya Singh" }]
+# Core: enough for data handling and the synthetic fixtures. Heavy deps live in extras.
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.2",
+    "transformers>=4.49",  # SigLIP 2 support
+    "sentence-transformers>=3.0",
+    "scikit-learn>=1.4",
+    "scipy>=1.12",
+    "vendi-score>=0.0.3",
+    "matplotlib>=3.8",
+    "tensorboard>=2.16",
+]
+gen = [
+    "google-genai>=1.0",
+    "anthropic>=0.40",
+    "playwright>=1.45",
+]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+tracking = ["wandb>=0.17"]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8.0",
+    "pre-commit>=3.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["taste*", "api*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "D"]
+ignore = [
+    "D100", "D104",  # module/package docstrings optional
+    "D203", "D213",  # pick one docstring style (D211, D212)
+    "ANN401",        # allow Any where genuinely needed
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN201"]

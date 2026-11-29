@@ -6,9 +6,9 @@ Tick boxes as work lands; move the "Current phase" line in `CLAUDE.md` only afte
 
 ## Phase 0: scaffold
 
-- [ ] Create the repo layout from PRD §11, `pyproject.toml`, `Makefile`, `.env.example`
-- [ ] Add ruff, pytest, pre-commit; a CI-style `make check`
-- [ ] Synthetic dataset generator in `tests/fixtures.py`: 6 fake designers, 50 random embeddings, pairs labelled by a hidden per-designer linear taste
+- [x] Create the repo layout from PRD §11, `pyproject.toml`, `Makefile`, `.env.example`
+- [x] Add ruff, pytest, pre-commit; a CI-style `make check`
+- [x] Synthetic dataset generator in `tests/fixtures.py`: 6 fake designers, 50 random embeddings, pairs labelled by a hidden per-designer linear taste
 
 **Done when:** `make check` passes on an empty test suite and the synthetic generator runs.
 

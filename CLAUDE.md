@@ -8,7 +8,7 @@ Few-shot **taste model**: a meta-learned reward model on frozen vision encoders 
 
 ## Current phase
 
-**Phase 0: scaffold.** Update this line when a phase's "Done when" check passes and is reviewed.
+**Phase 1: data.** Update this line when a phase's "Done when" check passes and is reviewed.
 
 ## Working rules (the contract for every session, PRD §13)
 
